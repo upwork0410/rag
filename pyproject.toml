@@ -1,0 +1,83 @@
+[tool.poetry]
+name = "rag-content-api"
+version = "0.1.0"
+description = "FastAPI RAG Content API"
+authors = ["Developer <developer@example.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.104.0"
+uvicorn = "^0.24.0"
+httpx = "^0.25.0"
+pydantic = "^2.6.0"
+python-dotenv = "^1.0.0"
+structlog = "^23.2.0"
+tenacity = "^8.2.0"
+sentence-transformers = "^2.2.2"
+psycopg2-binary = "^2.9.7"
+pgvector = "^0.2.3"
+numpy = "^1.24.0"
+scipy = "^1.11.0"
+boto3 = "^1.29.0"
+sqlalchemy = "^2.0.0"
+alembic = "^1.12.0"
+asyncpg = "^0.29.0"
+PyPDF2 = "^3.0.0"
+python-docx = "^0.8.11"
+openpyxl = "^3.1.0"
+pandas = "^2.0.0"
+pdfplumber = "^0.9.0"
+python-multipart = "^0.0.6"
+cryptography = "^41.0.0"
+slowapi = "^0.1.9"
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+pydantic-settings = "^2.11.0"
+aiosqlite = "^0.21.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-asyncio = "^0.21.0"
+black = "^23.0.0"
+isort = "^5.12.0"
+flake8 = "^6.0.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+    "manual: marks tests that require manual setup (external services)",
+]
+norecursedirs = [
+    ".*",
+    "build",
+    "dist",
+    "CVS",
+    "_darcs",
+    "{arch}",
+    "*.egg",
+    "venv",
+    ".venv",
+    "scripts",
+    "deploy",
+    "docs",
+]
+ignore = [
+    "tests/manual/*",
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
